@@ -1,0 +1,63 @@
+// Smart Attendance Management System — Database Schema
+// Uses PostgreSQL via Supabase (free tier)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Teacher {
+  id         String    @id @default(cuid())
+  name       String
+  email      String    @unique
+  password   String
+  department String
+  createdAt  DateTime  @default(now())
+  sessions   Session[]
+  subjects   Subject[]
+}
+
+model Student {
+  id         String       @id @default(cuid())
+  rollNumber String       @unique
+  name       String
+  department String
+  createdAt  DateTime     @default(now())
+  attendance Attendance[]
+}
+
+model Subject {
+  id        String    @id @default(cuid())
+  name      String
+  teacherId String
+  teacher   Teacher   @relation(fields: [teacherId], references: [id], onDelete: Cascade)
+  sessions  Session[]
+  createdAt DateTime  @default(now())
+}
+
+model Session {
+  id         String       @id @default(cuid())
+  teacherId  String
+  teacher    Teacher      @relation(fields: [teacherId], references: [id], onDelete: Cascade)
+  subjectId  String
+  subject    Subject      @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  token      String       @unique
+  expiresAt  DateTime
+  createdAt  DateTime     @default(now())
+  attendance Attendance[]
+}
+
+model Attendance {
+  id         String   @id @default(cuid())
+  sessionId  String
+  session    Session  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  studentId  String
+  student    Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  markedAt   DateTime @default(now())
+  deviceInfo String?
+
+  @@unique([sessionId, studentId])
+}

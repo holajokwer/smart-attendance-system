@@ -1,66 +1,52 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import Link from 'next/link';
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.js file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="landing-page">
+      <div className="landing-bg">
+        <div className="orb orb-1"></div>
+        <div className="orb orb-2"></div>
+        <div className="orb orb-3"></div>
+      </div>
+
+      <div className="landing-content">
+        <div className="landing-badge">📱 QR Code Based Attendance</div>
+        <h1 className="landing-title">Smart Attendance Management System</h1>
+        <p className="landing-subtitle">
+          Digitize your classroom attendance with QR codes. Teachers generate, students scan —
+          attendance marked in seconds. No more manual registers.
+        </p>
+        <div className="landing-actions">
+          <Link href="/login" className="btn btn-primary btn-lg">
+            🔐 Teacher Login
+          </Link>
+          <Link href="/register" className="btn btn-ghost btn-lg">
+            ✨ Create Account
+          </Link>
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </div>
+
+      <div className="features-section">
+        <div className="feature-card">
+          <div className="feature-icon">⚡</div>
+          <h3>Instant QR Generation</h3>
+          <p>Generate unique QR codes for each class session with built-in expiry timer. Share on projector and students scan instantly.</p>
         </div>
-      </main>
+        <div className="feature-card">
+          <div className="feature-icon">🛡️</div>
+          <h3>Anti-Proxy Protection</h3>
+          <p>Dynamic QR codes expire after a set time, preventing students from sharing codes with absent classmates.</p>
+        </div>
+        <div className="feature-card">
+          <div className="feature-icon">📊</div>
+          <h3>Easy Tracking & Export</h3>
+          <p>View attendance records anytime, filter by date or subject, and export to CSV for college records.</p>
+        </div>
+      </div>
+
+      <footer style={{ position: 'relative', zIndex: 1, textAlign: 'center', padding: '24px', color: 'var(--text-muted)', fontSize: '0.8rem' }}>
+        <p>Smart Attendance System — BCA Final Year Project</p>
+      </footer>
     </div>
   );
 }

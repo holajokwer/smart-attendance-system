@@ -1,36 +1,89 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 📱 Smart Attendance Management System
 
-## Getting Started
+A web-based attendance management system using QR codes. Teachers generate QR codes for class sessions, students scan them to mark attendance.
 
-First, run the development server:
+**BCA Final Year Project**
 
+## ✨ Features
+
+- **Teacher Dashboard** — Overview stats, recent sessions, quick actions
+- **QR Code Generation** — Dynamic QR codes with configurable expiry time
+- **Student Attendance** — Mobile-friendly scan page for marking attendance
+- **Attendance Records** — View, filter, and export attendance as CSV
+- **Student Management** — Add and manage enrolled students
+- **Subject Management** — Create custom subjects
+- **Anti-Proxy Protection** — QR codes expire after set time, preventing sharing
+- **Beautiful UI** — Modern dark theme with glassmorphism design
+
+## 🛠️ Tech Stack
+
+- **Frontend & Backend:** Next.js 14 (App Router)
+- **Database:** PostgreSQL (Supabase)
+- **ORM:** Prisma
+- **Authentication:** JWT (JSON Web Tokens)
+- **QR Generation:** qrcode npm package
+- **Styling:** Vanilla CSS with glassmorphism design
+- **Hosting:** Vercel (free)
+
+## 🚀 Getting Started
+
+### Prerequisites
+- Node.js 18+ installed
+- A Supabase account (free) for the database
+
+### Installation
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Set up environment variables
+Copy `.env.example` to `.env` and fill in your values:
+```bash
+cp .env.example .env
+```
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+### Set up database
+```bash
+npx prisma db push
+npm run seed
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Run development server
+```bash
+npm run dev
+```
 
-## Learn More
+Open [http://localhost:3000](http://localhost:3000)
 
-To learn more about Next.js, take a look at the following resources:
+### Demo Login
+- **Email:** admin@college.com
+- **Password:** password123
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 📖 Deployment
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+See [DEPLOYMENT_GUIDE.md](./DEPLOYMENT_GUIDE.md) for detailed step-by-step deployment instructions.
 
-## Deploy on Vercel
+## 📁 Project Structure
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```
+src/
+├── app/
+│   ├── page.js              # Landing page
+│   ├── login/               # Teacher login
+│   ├── register/            # Teacher registration
+│   ├── dashboard/           # Teacher dashboard (protected)
+│   │   ├── generate/        # QR code generation
+│   │   ├── attendance/      # View attendance
+│   │   ├── students/        # Manage students
+│   │   └── subjects/        # Manage subjects
+│   ├── attend/[token]/      # Student scan page
+│   └── api/                 # API routes
+├── lib/
+│   ├── prisma.js            # Database client
+│   └── auth.js              # JWT authentication
+└── middleware.js             # Route protection
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 👤 Authors
+
+BCA Final Year Project
