@@ -1,4 +1,6 @@
+'use client';
 import Link from 'next/link';
+import { ThemeToggle } from '@/components/ThemeToggle';
 
 export default function HomePage() {
   return (
@@ -7,6 +9,11 @@ export default function HomePage() {
         <div className="orb orb-1"></div>
         <div className="orb orb-2"></div>
         <div className="orb orb-3"></div>
+      </div>
+
+      <div style={{ position: 'fixed', top: '20px', right: '20px', zIndex: 10, display: 'flex', gap: '8px' }}>
+        <ThemeToggle />
+        <Link href="/admin" className="btn btn-ghost btn-sm">🛡️ Admin</Link>
       </div>
 
       <div className="landing-content">

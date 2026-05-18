@@ -2,6 +2,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
+import { ThemeToggle } from '@/components/ThemeToggle';
 
 export default function DashboardLayout({ children }) {
   const pathname = usePathname();
@@ -55,9 +56,12 @@ export default function DashboardLayout({ children }) {
           {teacher && (
             <div className="teacher-name">👤 {teacher.name}</div>
           )}
-          <button onClick={handleLogout} className="btn btn-ghost btn-sm btn-block">
-            🚪 Logout
-          </button>
+          <div style={{ display: 'flex', gap: '8px', marginBottom: '0' }}>
+            <ThemeToggle />
+            <button onClick={handleLogout} className="btn btn-ghost btn-sm" style={{ flex: 1 }}>
+              🚪 Logout
+            </button>
+          </div>
         </div>
       </aside>
 
